@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'/>
+    <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+    <title>BetWise Betting Offers</title>
+    
+    <script src='https://cdn.tailwindcss.com'></script>
+    <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+    
+    <script src='https://unpkg.com/react@17/umd/react.development.js'></script>
+    <script src='https://unpkg.com/react-dom@17/umd/react-dom.development.js'></script>
+    <script src='https://unpkg.com/@babel/standalone/babel.min.js'></script>
+    <script src='https://unpkg.com/lucide@latest'></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7fafc; color: #2d3748; }
+        .header-animated { animation: slideDown 0.7s ease-out; }
+        @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        #mobile-menu { transition: transform 0.3s ease-in-out; }
+        .win-now-btn { background: linear-gradient(90deg, #4299e1, #3182ce); color: white; font-weight: bold; padding: 12px 24px; border-radius: 9999px; transition: transform 0.2s, box-shadow 0.2s; text-align: center; }
+        .win-now-btn:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(66, 153, 225, 0.4); }
+        .footer-social-icon { transition: transform 0.2s ease-in-out; }
+        .footer-social-icon:hover { transform: translateY(-5px); }
+        .preloader-bg { background-color: #111827; }
+        .betting-chip {
+            width: 70px; height: 70px; border-radius: 50%;
+            background-color: #e5e7eb; border: 4px solid #facc15;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+            animation: spin-chip 1.5s cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
+            position: relative;
+        }
+        .betting-chip::before {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); width: 30px; height: 30px;
+            background-color: #facc15; border-radius: 50%;
+        }
+        @keyframes spin-chip { 0% { transform: rotateY(0deg); } 50% { transform: rotateY(180deg); } 100% { transform: rotateY(360deg); } }
+    </style>
+</head>
+<body class='bg-gray-100'>
+  
+    <div id='preloader-wrapper' class='preloader-bg' style='position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s ease-out, visibility 0.5s ease-out;'>
+        <div class='betting-chip'></div>
+        <script>
+            window.addEventListener('load', () => {
+                const preloader = document.getElementById('preloader-wrapper');
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    preloader.style.visibility = 'hidden';
+                }, 1200);
+            });
+        </script>
+    </div>
+    
+    <header class='bg-white shadow-md sticky top-0 z-50 header-animated'>
+        <nav class='container mx-auto px-4 sm:px-6 lg:px-8'>
+            <div class='flex items-center justify-between h-20'>
+                <div class='flex-shrink-0'>
+                    <a class='text-3xl font-extrabold flex items-center space-x-2 text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-400' href='#'>
+                      <i data-lucide="coins" class="h-8 w-8"></i><span>BetWise</span>
+                    </a>
+                </div>
+                <div class='hidden md:flex flex-1 justify-center px-8'>
+                    <div class='relative w-full max-w-lg'>
+                        <input class='w-full py-2 pl-10 pr-4 text-gray-700 bg-gray-100 border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500' placeholder='Search...' type='search'/>
+                        <span class='absolute top-0 left-0 inline-flex items-center justify-center h-full pl-3'>
+                            <svg class='w-5 h-5 text-gray-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>
+                        </span>
+                    </div>
+                </div>
+                <div class='hidden md:flex items-center space-x-6'>
+                    <a class='text-gray-600 hover:text-blue-600 font-medium' href='#'>Offers</a>
+                    <a class='text-gray-600 hover:text-blue-600 font-medium' href='#'>Guides</a>
+                    <a class='text-gray-600 hover:text-blue-600 font-medium' href='#'>Blog</a>
+                    <button class='win-now-btn'>Sign In</button>
+                </div>
+                <div class='md:hidden flex items-center'>
+                    <button class='inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-gray-800 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500' id='mobile-menu-button'>
+                        <svg class='h-6 w-6' fill='none' stroke='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M4 6h16M4 12h16m-7 6h7' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class='md:hidden hidden -translate-x-full absolute w-full bg-white shadow-md' id='mobile-menu'>
+            <div class='px-2 pt-2 pb-3 space-y-1 sm:px-3'>
+                <a class='block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-blue-600' href='#'>Offers</a>
+                <a class='block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-blue-600' href='#'>Guides</a>
+                <a class='block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-blue-600' href='#'>Blog</a>
+                <div class='mt-4 px-3'><button class='w-full win-now-btn'>Sign In</button></div>
+            </div>
+        </div>
+    </header>
+
+    <main class='bg-slate-900 text-slate-300'>
+        <div id="root"></div>
+    </main>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+      const StatCard = ({ iconName, iconColor, value, label }) => (
+        <div className="bg-slate-800 rounded-xl p-4 border border-slate-700/80 flex items-center space-x-4">
+          <div className="bg-slate-900/50 p-3 rounded-lg">
+            <i data-lucide={iconName} className={iconColor}></i>
+          </div>
+          <div>
+            <div className="text-2xl font-bold text-white">{value}</div>
+            <div className="text-slate-400 text-sm">{label}</div>
+          </div>
+        </div>
+      );
+      const BettingOffersDeck = () => {
+        const [offers, setOffers] = useState([]);
+        const [filteredOffers, setFilteredOffers] = useState([]);
+        const [searchTerm, setSearchTerm] = useState('');
+        const [selectedCategory, setSelectedCategory] = useState('all');
+        const [sortBy, setSortBy] = useState('newest');
+        useEffect(() => { lucide.createIcons(); });
+        useEffect(() => {
+          const sampleOffers = [
+            { id: 1, company: "BetMGM", title: "Bet $5, Get $150 in Bonus Bets", description: "Get a huge head start on your sports betting journey.", category: "welcome", bonus: "$150", expiry: "2025-08-30", terms: "New customers only.", image: "💰", featured: true, claims: 15432, minOdds: 1.5 },
+            { id: 2, company: "DraftKings", title: "Bet $5, Get $200 in Bonus Bets", description: "Double your winnings with our exclusive new customer offer.", category: "welcome", bonus: "$200", expiry: "2025-08-25", terms: "New users only.", image: "💸", featured: true, claims: 22010, minOdds: 1.2 },
+            { id: 3, company: "FanDuel", title: "No Sweat First Bet up to $1,000", description: "Place your first cash wager of up to $1,000 and get it back in bonus bets if you lose.", category: "risk-free", bonus: "$1,000", expiry: "2025-09-15", terms: "New customers only.", image: "🛡️", featured: false, claims: 9876, minOdds: 1.5 },
+            { id: 4, company: "Betfred", title: "Bet £10, Get £50 in Free Bets", description: "Sign up and bet £10 on any sport, and we'll give you £50 in free bets.", category: "welcome", bonus: "£50", expiry: "2025-08-22", terms: "New UK customers only.", image: "🏆", featured: false, claims: 7540, minOdds: 2.0 },
+            { id: 5, company: "Betway", title: "Matched Free Bet up to $250", description: "Place a qualifying wager of $10 or more.", category: "risk-free", bonus: "$250", expiry: "2025-09-01", terms: "New users only.", image: "🎁", featured: false, claims: 4125, minOdds: 1.8 },
+            { id: 6, company: "Pinnacle", title: "Best Odds on All Major Sports", description: "Known for our razor-thin margins and highest payouts.", category: "enhanced-odds", bonus: "Best Odds", expiry: "Ongoing", terms: "No welcome bonus. Just the best odds.", image: "📈", featured: true, claims: 3045, minOdds: null },
+          ];
+          setOffers(sampleOffers);
+          setFilteredOffers(sampleOffers);
+        }, []);
+        useEffect(() => {
+          let filtered = offers.filter(offer => {
+            const matchesSearch = offer.company.toLowerCase().includes(searchTerm.toLowerCase()) || offer.title.toLowerCase().includes(searchTerm.toLowerCase()) || offer.description.toLowerCase().includes(searchTerm.toLowerCase());
+            const matchesCategory = selectedCategory === 'all' || offer.category === selectedCategory;
+            return matchesSearch && matchesCategory;
+          });
+          if (sortBy === 'newest') { filtered.sort((a, b) => new Date(b.expiry) - new Date(a.expiry)); }
+          else if (sortBy === 'popular') { filtered.sort((a, b) => b.claims - a.claims); }
+          else if (sortBy === 'ending_soon') { filtered.sort((a, b) => new Date(a.expiry) - new Date(b.expiry)); }
+          else if (sortBy === 'min_odds') { filtered.sort((a, b) => (a.minOdds || Infinity) - (b.minOdds || Infinity)); }
+          setFilteredOffers(filtered);
+        }, [offers, searchTerm, selectedCategory, sortBy]);
+        const getDaysLeft = (expiryDate) => {
+          const today = new Date(); const expiry = new Date(expiryDate);
+          const diffTime = expiry - today;
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+          return diffDays;
+        };
+        const getCategoryColor = (category) => {
+          switch(category) {
+            case 'welcome': return 'bg-emerald-400/10 text-emerald-300 ring-1 ring-inset ring-emerald-400/20';
+            case 'risk-free': return 'bg-sky-400/10 text-sky-300 ring-1 ring-inset ring-sky-400/20';
+            case 'enhanced-odds': return 'bg-indigo-400/10 text-indigo-300 ring-1 ring-inset ring-indigo-400/20';
+            default: return 'bg-slate-400/10 text-slate-300 ring-1 ring-inset ring-slate-400/20';
+          }
+        };
+        return (
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-slate-900 text-slate-300 font-sans">
+            <header className="bg-slate-800/80 backdrop-blur-sm border-b border-slate-700">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3"><i data-lucide="trophy" className="h-8 w-8 text-amber-400"></i><h1 className="text-2xl font-bold text-white tracking-wider">BettingOffers</h1></div>
+                  <button className="flex items-center space-x-2 bg-amber-500 text-slate-900 px-4 py-2 rounded-lg hover:bg-amber-400 transition-colors font-bold"><i data-lucide="plus" className="h-4 w-4"></i><span>Add Offer</span></button>
+                </div>
+              </div>
+            </header>
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <div className="mb-8 space-y-4">
+                <div className="relative"><i data-lucide="search" className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-500 h-5 w-5"></i>
+                  <input type="text" placeholder="Search offers, bookmakers, or terms..." className="w-full pl-12 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-full focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all text-white placeholder-slate-500" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+                </div>
+                <div className="flex flex-wrap items-center gap-4">
+                  <select className="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-amber-500 cursor-pointer" value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
+                    <option value="all">All Categories</option><option value="welcome">Welcome Offers</option><option value="risk-free">Risk-Free Bets</option><option value="enhanced-odds">Enhanced Odds</option>
+                  </select>
+                  <select className="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:ring-2 focus:ring-amber-500 cursor-pointer" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                    <option value="newest">Sort by: Newest</option><option value="popular">Sort by: Most Popular</option><option value="ending_soon">Sort by: Ending Soon</option><option value="min_odds">Sort by: Min Odds</option>
+                  </select>
+                </div>
+              </div>
+              <div className="mb-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <StatCard iconName="ticket-check" iconColor="text-green-400" value={offers.length} label="Active Offers" />
+                  <StatCard iconName="star" iconColor="text-amber-400" value="Bet £10, Get £50" label="Top Offer" />
+                  <StatCard iconName="user-check" iconColor="text-sky-400" value="50.1K" label="Offers Claimed" />
+                  <StatCard iconName="hourglass" iconColor="text-red-400" value="2" label="Ending Soon" />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredOffers.map(offer => {
+                  const daysLeft = offer.expiry !== 'Ongoing' ? getDaysLeft(offer.expiry) : 'N/A';
+                  const daysLeftText = daysLeft !== 'N/A' && daysLeft > 0 ? `Ends in ${daysLeft} days` : (daysLeft === 'N/A' ? 'Ongoing' : 'Ending today!');
+                  return (
+                    <div key={offer.id} className={`bg-slate-800 rounded-2xl border border-slate-700/80 hover:border-amber-500/50 transition-all duration-300 flex flex-col group ${offer.featured ? 'shadow-lg shadow-amber-500/5' : ''}`}>
+                      <div className="p-6 flex-grow">
+                        {offer.featured && (<div className="bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-900 font-bold tracking-widest text-xs py-1 px-4 mb-4 rounded-full inline-block">FEATURED</div>)}
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex items-center space-x-4"><div className="text-4xl">{offer.image}</div><div><h3 className="font-bold text-white text-lg">{offer.company}</h3><span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${getCategoryColor(offer.category)}`}>{offer.category.replace('-', ' ')}</span></div></div>
+                          <div className="text-right flex-shrink-0 ml-2"><div className="text-xl font-bold text-emerald-400">{offer.bonus}</div><div className="text-xs text-slate-400">{offer.claims.toLocaleString()} claimed</div></div>
+                        </div>
+                        <h4 className="font-semibold text-xl text-white my-3 group-hover:text-amber-400 transition-colors">{offer.title}</h4>
+                        <p className="text-slate-400 text-sm mb-4 line-clamp-2">{offer.description}</p>
+                        <div className="space-y-2 text-sm text-slate-400 mb-5">
+                          <div className="flex items-center"><i data-lucide="clock" className="h-4 w-4 mr-2 text-slate-500"></i><span className={daysLeft !== 'N/A' && daysLeft <= 3 ? 'text-red-400 font-semibold' : ''}>{daysLeftText}</span></div>
+                          <div className="flex items-center"><i data-lucide="gavel" className="h-4 w-4 mr-2 text-slate-500"></i><span>Min Odds: {offer.minOdds ? offer.minOdds.toFixed(2) : 'N/A'}</span></div>
+                        </div>
+                      </div>
+                      <div className="p-6 pt-0">
+                          <div className="bg-slate-900/70 rounded-lg p-3 mb-4">
+                              <div className="text-xs text-slate-400 font-medium">Key Terms:</div>
+                              <div className="text-sm font-semibold text-slate-200">{offer.terms}</div>
+                          </div>
+                          <button className="w-full bg-amber-500 text-slate-900 py-3 rounded-lg hover:bg-amber-400 transition-colors font-bold text-center">Claim Offer</button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {filteredOffers.length === 0 && (
+                <div className="text-center py-12"><i data-lucide="ticket-slash" className="h-16 w-16 text-slate-700 mx-auto mb-4"></i><h3 className="text-xl font-medium text-white mb-2">No Offers Found</h3><p className="text-slate-400">Try adjusting your search or filters to find more great offers.</p></div>
+              )}
+            </main>
+          </div>
+        );
+      };
+      ReactDOM.render(<BettingOffersDeck />, document.getElementById('root'));
+    </script>
+    
+    <script>
+      document.getElementById('mobile-menu-button').addEventListener('click', () => {
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('-translate-x-full');
+        mobileMenu.classList.toggle('translate-x-0');
+      });
+    </script>
+
+    <footer class='bg-white text-gray-700 py-8 border-t border-gray-200'>
+        <div class='container mx-auto px-4 text-center'>
+            <div class='flex justify-center space-x-6 mb-4'>
+                <a href='#' class='text-gray-500 hover:text-blue-500 footer-social-icon'>
+                    <svg class='h-6 w-6' fill='currentColor' viewBox='0 0 24 24'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3 8h-2v2h2v2h-2v4h-2v-4h-2v-2h2V8h2V6h2v2h2v2z'/></svg>
+                </a>
+                <a href='#' class='text-gray-500 hover:text-blue-500 footer-social-icon'>
+                    <svg class='h-6 w-6' fill='currentColor' viewBox='0 0 24 24'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 7h-2v2h2v2h-2v4h-2v-4h-2v-2h2V8h2V6h2v2h2v2z'/></svg>
+                </a>
+                <a href='#' class='text-gray-500 hover:text-blue-500 footer-social-icon'>
+                    <svg class='h-6 w-6' fill='currentColor' viewBox='0 0 24 24'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-5 7h2v6H7V9zm6 0h2v6h-2V9zm-3-3h2v10h-2V6zm6 0h2v10h-2V6z'/></svg>
+                </a>
+            </div>
+            <p class='text-sm text-gray-500'>&copy; 2025 BetWise. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
